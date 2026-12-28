@@ -29,4 +29,5 @@ class AnswerWithJustification(BaseModel):
 llm=ChatGoogleGenerativeAI(model="gemini-3.5-flash")
 structured_llm=llm.with_structured_output(AnswerWithJustification)
 response=structured_llm.invoke("who is present principal of klecet chikkodi and HOD of MCA department in KLECET Chikkodi?")
-print(response.text)
+print(response.answer)
+print(response.justification)
